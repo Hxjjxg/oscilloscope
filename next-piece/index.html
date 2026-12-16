@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两首初稿 · XY</title>
+<style>
+*{box-sizing:border-box}body{background:#060f17;color:#ecf6f5;font:16px/1.72 system-ui,"Microsoft YaHei",sans-serif;margin:auto;padding:4vh 4vw;max-width:1240px}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #264049;padding-bottom:18px}small,label,a,summary{color:#9ce4d0}small{letter-spacing:.2em}label{display:block;font-size:14px}
+a{text-underline-offset:.22em}main{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(320px,1fr);align-items:center;gap:4vw;margin:4vh auto}
+h1{font-size:clamp(29px,3.5vw,46px);font-weight:500;line-height:1.2;margin:12px 0}p{color:#b1c9ce}button{cursor:pointer;font:inherit;color:inherit;border:1px solid #33555d;border-radius:4px;background:#0c1f28;padding:.4em .82em}
+button[aria-pressed=true],button:hover{background:#a6eddb;color:#0a2128}button:focus-visible{outline:3px solid #ffd393}
+nav{display:flex;gap:.4em;flex-wrap:wrap;margin:14px 0 18px}
+figure{position:relative;margin:0;border:1px solid #213745;aspect-ratio:1;overflow:hidden;background:#040c15}
+video{display:block;width:100%;height:100%;position:absolute;inset:0}
+#cover{display:none;position:absolute;inset:0 0 58px;text-align:center;place-content:center;background:#040c15;pointer-events:none}
+#cover strong{font:400 clamp(40px,7vw,100px) ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#cafbee}
+.sound #cover{display:grid}.sound video{clip-path:inset(calc(100% - 58px) 0 0)}
+textarea{color:inherit;background:#0c1c26;border:1px solid #31535d;padding:12px;width:100%;min-height:105px;font:inherit;margin-top:8px;border-radius:5px}
+footer{border-top:1px solid #27404a;padding-top:16px;color:#93a9b5;font-size:14px}#notice{color:#ffce93}
+@media(max-width:790px){main{grid-template-columns:1fr}figure{max-height:59vh;max-width:59vh;width:100%;margin:auto}button{font-size:14px}}
+</style>
+<header><small>XY　/　FIRST TAKES</small><span>两首初稿　 · 　每次打开随机排序</span></header>
+<main>
+<figure id="stage" class="sound"><video controls playsinline preload="auto"></video><div id="cover"><small>LISTEN</small><strong>00.0</strong></div></figure>
+<section>
+<small>01　/　先留住第一印象</small>
+<h1>还想再听哪四秒？</h1>
+<p>先听完整的一遍。换到另一首时从头播放，同一首切换听看方式时保留进度。两片都含明暗快速变化。</p>
+<nav id="songs"><button>初稿 A</button><button>初稿 B</button></nav>
+<nav id="modes"><button>只听</button><button>静音看</button><button>合看</button></nav>
+<div class="row"><button id="play">播放</button><button id="again">回听刚才 4 秒</button><button id="mark">记时间</button></div>
+<p id="notice"></p>
+<label for="note">哪一刻想再听？哪里开始分神？有什么不想改？</label>
+<textarea id="note" placeholder="笔记留在当前页，可下载保存。"></textarea>
+<div class="row"><button id="save">下载两稿笔记</button><button id="show">揭晓作者</button></div>
+<p id="key"></p>
+<aside hidden><small>02　/　交叉评审后的六秒</small>
+<p>从 13 秒的长音听起。两版仅改写 16–22 秒，视频各自做了整曲响度匹配。</p>
+<nav id="edits"><button>原回归</button><button>错拍问答</button></nav></aside>
+</section>
+</main>
+<footer>同一套 60 fps 点绘　·　33 ms 曝光　·　视频音轨统一响度　<a href="README.md">读创作记录</a></footer>
+<script>
+const el=s=>document.querySelector(s), v=el('video'),note=el('#note')
+const paths=Math.random()<.5?['gpt','gemini']:['gemini','gpt']
+const names={gpt:'GPT · 低飞',gemini:'Gemini · 折页'}
+let song=0,mode=0,end=0,notes=['','']
+v.volume=.46
+function pressed(id,k){document.querySelectorAll(id+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}
+function load(i){pressed('#edits',-1);notes[song]=note.value;song=i;note.value=notes[i];end=0;el('#notice').textContent=''
+v.src=paths[i]+'/film.mp4';pressed('#songs',song)}
+function tab(i){mode=i;v.muted=i===1;el('#stage').classList.toggle('sound',i===0);pressed('#modes',i)}
+function start(){v.play().catch(()=>el('#notice').textContent='请检查本地影片是否可用。')}
+v.onerror=()=>el('#notice').textContent='未能读取本地影片。'
+document.querySelectorAll('#songs button').forEach((b,i)=>b.onclick=()=>{load(i);start()})
+document.querySelectorAll('#modes button').forEach((b,i)=>b.onclick=()=>tab(i))
+el('#play').onclick=()=>v.paused?start():v.pause()
+v.onplay=()=>el('#play').textContent='暂停'
+v.onpause=()=>el('#play').textContent='播放'
+el('#again').onclick=()=>{end=Math.max(4,v.currentTime);v.currentTime=end-4;start()}
+function tick(){
+ el('#cover strong').textContent=v.currentTime.toFixed(1).padStart(4,'0')
+ if(end&&v.currentTime>=end-.012&&!v.seeking){v.pause();end=0}
+ requestAnimationFrame(tick)}
+el('#mark').onclick=()=>{note.value+=(note.value?'\n':'')+v.currentTime.toFixed(2)+' s　';note.focus()}
+const reveal=()=>paths.map((p,i)=>'AB'[i]+'　'+names[p])
+el('#show').onclick=()=>{el('#key').textContent=reveal().join('　 /　 ');el('aside').hidden=false}
+document.querySelectorAll('#edits button').forEach((b,i)=>b.onclick=()=>{
+ load(paths.indexOf('gpt'));pressed('#songs',-1);pressed('#edits',i)
+ v.src=(i?'return':'gpt')+'/film.mp4';v.currentTime=13;tab(2);start()})
+el('#save').onclick=()=>{notes[song]=note.value;const a=document.createElement('a');a.download='XY-notes.txt'
+ a.href=URL.createObjectURL(new Blob([reveal().map((n,i)=>n+'\n'+notes[i]).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+load(0);tab(0);tick()
+</script></html>
