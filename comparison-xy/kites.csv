@@ -1,0 +1,7 @@
+time,case,LUFS_in,LUFS_out,attack_ratio_dB
+0,01    KITES    /    original,-12.8,-21.0,-18.604704259996947
+4,02    THEME    /    solo,-34.7,-21.0,
+8,03    GAIN    /    louder theme,-12.3,-21.0,-4.625304173276572
+12,04    SPACE    /    aligned,-12.3,-21.0,7.414744265594456
+16,05    SPACE    /    delayed,-12.3,-21.0,-5.635286054906388
+20,06    REDRAW    /    pitched diamond,-13.3,-21.0,-4.959627392929326

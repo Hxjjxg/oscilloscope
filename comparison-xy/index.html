@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一笔，下一句 · 五部 XY 作品比较与 Phase Shift v4</title>
+<style>
+*{box-sizing:border-box}body{background:#071415;color:#ecf2e9;margin:0 auto;padding:3vw 4vw 9vh;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;max-width:1140px}
+h1,h2{line-height:1.32;font-weight:500;margin:.4em 0}h1{font-size:clamp(30px,4.8vw,62px);letter-spacing:.05em}
+p{color:#bcceca;max-width:800px}small,a,summary{color:#9fe3ce}small{letter-spacing:.12em}
+a{text-underline-offset:4px}section,header{padding:28px 0;border-bottom:1px solid #315050}
+img{display:block;width:100%;margin:15px auto;border-radius:6px}video{width:100%;background:#030a10;border-radius:10px;max-height:65vh}
+.split{display:grid;grid-template-columns:1fr 1.08fr;gap:30px;align-items:center}
+button{font:inherit;font-size:14px;margin:4px 6px 4px 0;padding:6px 12px;cursor:pointer;color:#c6e5da;border:1px solid #3a6966;border-radius:5px;background:#0d2526}
+button:hover,button.lit{color:#0a191b;background:#a4e8ce}audio{width:100%;display:block;height:34px;margin:10px auto}
+summary{cursor:pointer}details{margin-top:12px}
+label{display:block;color:#e8c594;font-size:14px;margin:12px 0 4px}
+@media(max-width:720px){.split{grid-template-columns:1fr;gap:12px}section{padding:19px 0}}
+</style>
+<header><small>OSCILLOSCOPE MUSIC　/　五部作品的听与看</small><h1>同一笔，下一句</h1>
+<p>先听一次，再看同一段。留意旋律回来时，哪些声音和动作被保留了。点击片段键会从指定位置播放，到段尾停下。使用播放器可连续播放。请先调低音量，片中有快速明暗变化。</p>
+<a href="README.md">阅读比较报告</a>　<a href="#scores">跳到五部成片</a>　<a href="#proof">跳到原曲拆解</a>　<a href="#v4">新增 · Phase Shift v4</a>
+</header>
+<main></main>
+<script>
+const page=document.querySelector('main')
+function add(content,el='section'){const box=document.createElement(el);box.innerHTML=content;page.append(box);return box}
+function mount(root,file,items,video=false){
+ const m=document.createElement(video?'video':'audio')
+ m.controls=true;m.volume=.42;m.preload='metadata';m.src=file
+ root.append(m)
+ let until=null,live=null,serial=0
+ const reset=()=>{until=null;if(live)live.classList.remove('lit');live=null;serial++}
+ function loop(id){
+  if(id!==serial||until===null)return
+  if(!m.seeking&&m.currentTime>=until-.01){m.pause();reset();return}
+  requestAnimationFrame(()=>loop(id))
+ }
+ m.addEventListener('play',()=>document.querySelectorAll('audio,video').forEach(q=>{if(q!==m)q.pause()}))
+ m.onended=reset
+ const controls=document.createElement('div')
+ for(const [title,start,duration] of items){
+  const b=document.createElement('button');b.textContent=title
+  b.onclick=()=>{reset();m.currentTime=start;until=start+duration;live=b;b.classList.add('lit');m.play().then(()=>loop(serial)).catch(reset)}
+  controls.append(b)
+ }
+ let clear=document.createElement('button');clear.textContent='连续播放';clear.onclick=()=>{reset();m.play()};controls.append(clear)
+ return controls
+}
+let reply=add('<div><small>00 / REPLY　原创实验《回信》</small><h2>只改音与音之间的回答</h2><p>前十二秒把同一句放三遍。后十二秒保留八个音头，依次让回声、切分低音和长音接手。两组分别匹配到 −20 LUFS。先听低音在何处断开，再看三角形何时回来。</p></div><div></div>')
+reply.id='reply';reply.className='split'
+reply.firstChild.append(mount(reply.lastChild,'reply.mp4',[['原样循环',0,12],['改写回答',12,12],['第二遍',16,4],['第三遍',20,4]],true))
+function record(id,title,text,src,labels){
+ let box=add('<div><small>'+id+'</small><h2>'+title+'</h2><p>'+text+'</p></div><div></div>')
+ box.className='split'
+ box.firstChild.append(mount(box.lastChild,src,labels.map((s,i)=>[s,i*4,4]),true))
+}
+record('01 / FOLDING KITES','已经写下的旋律，为什么听不清？','先听原段，再听独奏。第三、四、五版保持相同的旋律增益，第六版让旋律自己画出菱形。比较哪一版最容易跟唱，哪一版还保有四只风筝。各段统一到 −21 LUFS。','kites6.mp4',['原段','独奏','只加响','音头让位','晚 161 ms','重画'])
+record('02 / TIDE DIAL + SYNTHESIS','同一段钟声，两种关系','第三、四版保留同一批钟声音头。第四版在音头期间让低声部退出。第五版把截取窗口后移。最后两段用同一个形体，在四秒里分别匀速和加速完成十二个周期。各段统一到 −20 LUFS。','study.mp4',['钟声','低声部','相加','交替','晚 111 ms','匀速','加速'])
+let a=add('<small>03 / PRIMER</small><h2>一颗球如何长出两层壳</h2><p>三段各 1.6 秒。第二段对两个声道同时除以估计的尺度，第三段故意错开四分之一周期。图中三行按同样顺序排列。</p>')
+a.id='proof';a.append(mount(a,'demod.wav',[['原段',0,1.6],['反向缩放',1.6,1.6],['错相',3.2,1.6]]))
+a.insertAdjacentHTML('beforeend','<img src="demod.png" alt="放大、去除、错相"><details><summary>核对变快的脉动</summary><img src="clock.png" alt="拍速与亮度包络"></details>')
+a=add('<small>04 / OSCILLOFUN</small><h2>九个音写出的署名</h2><p>先听相隔 24 秒的两句，再单听后一句中与前一句高度相似的时间片和其余部分。下图仅为方便辨字旋转了半圈。</p>')
+a.append(mount(a,'gaps.wav',[['72 秒起',0,8],['96 秒起',8,8],['共同部分',16,8],['其余部分',24,8]]))
+a.insertAdjacentHTML('beforeend','<img src="glyph.png" alt="ATOM DELTA"><details><summary>看各遍保留了哪些位置</summary><img src="reprise.png" alt="复现率与能量"></details>')
+a=add('<small>05 / LISTEN</small><h2>三轮等响度试听</h2><p>每组五段，各六秒，次序不同。先听，记下第一处能复述的节奏，再展开答案。</p>')
+a.id='listen'
+const names={P:'Primer',O:'Oscillofun',T:'潮汐钟',K:'Folding Kites',M:'Minkowski Etude'}
+const answers=['T2 P47 O15 K2 M2','T8 K10 P55 O74 M10','P163 K20 T16 M23 O99']
+answers.forEach((ans,i)=>{
+ const sub=document.createElement('div');a.append(sub);sub.innerHTML='<label>第 '+(i+1)+' 组</label>'
+ sub.append(mount(sub,'panel'+(i+1)+'.wav',[1,2,3,4,5].map((n,j)=>['片段 '+n,j*6.25,6])))
+ sub.insertAdjacentHTML('beforeend','<details><summary>揭示曲名与起点</summary>'+ans.split(' ').map(z=>names[z[0]]+' '+z.slice(1)+' 秒').join('　/　')+'</details>')})
+a=add('<small>06 / WATCH</small><h2>回到五部成片</h2><p>以下播放原目录里的视频，响度和显示设置各不相同。左侧为本次统一重绘的抽样图，点击可放大。</p><div class="split"><a href="equal.png"><img src="equal.png" alt="五曲 40 毫秒曝光比较"></a><div id="screen"></div></div>')
+a.id='scores'
+const selections=[
+['P','../references/Primer Final.mp4',[40,26],[160,12],[212,9],[271,10],[308,9]],
+['O','../references/oscillofun-wave.mp4',[15,10],[72,8],[96,8],[136,9]],
+['T','../primer-orbits/Tide Dial.mp4',[8,8],[16,4],[24,8]],
+['K','../primer-study/out/folding-kites.mp4',[4,5],[15.48,4],[24,6]],
+['M','../primer-lab/experiments/minkowski_etude/minkowski_etude.mp4',[7.5,9],[18.75,4],[30,8],[37.5,7.5]]]
+const screen=document.querySelector('#screen')
+for(const [k,path,...cuts] of selections){
+ const b=document.createElement('div');b.innerHTML='<label>'+names[k]+'　<a href="'+k+'.jpg">全段抽帧</a></label>';a.append(b)
+ for(const [t,d] of cuts){
+  let key=document.createElement('button');key.textContent=t+' 秒'
+  key.onclick=()=>{screen.innerHTML='';const ctl=mount(screen,path,[[key.textContent,t,d]],true);ctl.firstChild.click();screen.append(ctl);screen.scrollIntoView({block:'center'})};b.append(key)
+ }
+}
+screen.append(mount(screen,'../references/Primer Final.mp4',[['内外壳',162,8]],true))
+a=add('<div><small>07 / PHASE SHIFT V4</small><h2>六瓣形里的低音</h2><p>先听 58 秒前后，再回到开场和结尾。原片比下方实验响，请先调低音量。</p><a href="V.jpg">全片抽帧</a>　<a href="v4.md">阅读 v4 评审</a></div><div></div>')
+a.id='v4';a.className='split'
+a.firstChild.append(mount(a.lastChild,'../Phase Shift v4.mp4',[['展开',0,8],['双体',8,12],['星群',20,8],['字母',28,12],['行星',40,12],['六瓣',56,8],['收束',64,8]],true))
+a=add('<div><small>08 / ORDER</small><h2>换一种顺序画同一组线</h2><p>五段各六秒，统一到 −21 LUFS。第一、三版都经过六个位置。听低音的重心，再对比最后两版变换音色时轮廓有没有散开。</p><a href="v4_order.png">比较同一时刻</a>　<a href="v4_order.wav">PCM 母带</a></div><div></div>')
+a.className='split'
+a.firstChild.append(mount(a.lastChild,'v4_order.mp4',['原顺序','只画一瓣','对面优先','有停顿','连续换序'].map((s,i)=>[s,i*6,6]),true))
+a=add('<small>09 / LISTEN</small><h2>把 v4 放回六部作品</h2><p>各取四秒，匹配到 −21 LUFS。留意低音能否独自持续，主音结束后还有谁在接话。</p>')
+a.id='v4listen'
+a.append(mount(a,'v4_mix.wav',['v4 字母','Oscillofun','潮汐钟','Primer','Minkowski','Kites','v4 六瓣'].map((s,i)=>[s,i*4,4])))
+a.insertAdjacentHTML('beforeend','<h2>拿掉节拍控制后还剩什么</h2><p>每行依次为原段、关掉三类控制、仅听鼓处理造成的差值、仅听几何重音造成的差值。各段单独匹配至约 −30.3 LUFS，差值已大幅放大，不能据此比较原混音的强弱。</p>')
+a.append(mount(a,'v4_parts.wav',[8,32,58].flatMap((t,j)=>['原段','关闭','鼓差值','几何差值'].map((s,i)=>[t+' 秒 '+s,j*16+i*4,4]))))
+</script></html>
