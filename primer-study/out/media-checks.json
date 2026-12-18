@@ -1,0 +1,199 @@
+{
+  "media": {
+    "folding-kites.mp4": {
+      "duration_s": 30.966667,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 640,
+          "height": 640,
+          "sample_rate": null,
+          "channels": null,
+          "bits_per_raw_sample": "8",
+          "r_frame_rate": "60/1",
+          "nb_frames": "1858"
+        },
+        {
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "sample_rate": "48000",
+          "channels": 2,
+          "bits_per_raw_sample": null,
+          "r_frame_rate": "0/0",
+          "nb_frames": "1453"
+        }
+      ]
+    },
+    "folding-kites.flac": {
+      "duration_s": 30.966667,
+      "streams": [
+        {
+          "codec_name": "flac",
+          "width": null,
+          "height": null,
+          "sample_rate": "96000",
+          "channels": 2,
+          "bits_per_raw_sample": "24",
+          "r_frame_rate": "0/0",
+          "nb_frames": null
+        }
+      ]
+    },
+    "edm-mix-ab.mp4": {
+      "duration_s": 8.0,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 480,
+          "sample_rate": null,
+          "channels": null,
+          "bits_per_raw_sample": "8",
+          "r_frame_rate": "60/1",
+          "nb_frames": "480"
+        },
+        {
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "sample_rate": "48000",
+          "channels": 2,
+          "bits_per_raw_sample": null,
+          "r_frame_rate": "0/0",
+          "nb_frames": "376"
+        }
+      ]
+    },
+    "offset-control.mp4": {
+      "duration_s": 6.0,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1080,
+          "height": 360,
+          "sample_rate": null,
+          "channels": null,
+          "bits_per_raw_sample": "8",
+          "r_frame_rate": "60/1",
+          "nb_frames": "360"
+        },
+        {
+          "codec_name": "aac",
+          "width": null,
+          "height": null,
+          "sample_rate": "48000",
+          "channels": 2,
+          "bits_per_raw_sample": null,
+          "r_frame_rate": "0/0",
+          "nb_frames": "283"
+        }
+      ]
+    }
+  },
+  "aac_alignment": [
+    {
+      "seconds": 1,
+      "lag_samples_L_R": [
+        0,
+        0
+      ],
+      "correlation_L_R": [
+        0.9999850212630473,
+        0.9999954064772965
+      ]
+    },
+    {
+      "seconds": 5.1,
+      "lag_samples_L_R": [
+        0,
+        0
+      ],
+      "correlation_L_R": [
+        0.9999961045239559,
+        0.9999978558081011
+      ]
+    },
+    {
+      "seconds": 10,
+      "lag_samples_L_R": [
+        0,
+        0
+      ],
+      "correlation_L_R": [
+        0.999995508845679,
+        0.9999923987134794
+      ]
+    },
+    {
+      "seconds": 15.65,
+      "lag_samples_L_R": [
+        0,
+        0
+      ],
+      "correlation_L_R": [
+        0.999986557137695,
+        0.999986907108199
+      ]
+    },
+    {
+      "seconds": 19.06,
+      "lag_samples_L_R": [
+        0,
+        0
+      ],
+      "correlation_L_R": [
+        0.9999474905442088,
+        0.9999456387404944
+      ]
+    },
+    {
+      "seconds": 24.4,
+      "lag_samples_L_R": [
+        0,
+        0
+      ],
+      "correlation_L_R": [
+        0.999806090438707,
+        0.999800636926234
+      ]
+    },
+    {
+      "seconds": 28.9,
+      "lag_samples_L_R": [
+        0,
+        0
+      ],
+      "correlation_L_R": [
+        0.9999943497735339,
+        0.9999953693789714
+      ]
+    }
+  ],
+  "stereo_bus_effects": {
+    "Original": {
+      "p95_XY_error_after_best_common_gain": 0.0,
+      "common_gain": 1.0
+    },
+    "Stereo gain \u00d70.8": {
+      "p95_XY_error_after_best_common_gain": 6.206335383118183e-17,
+      "common_gain": 1.2499999999999998
+    },
+    "Side \u00d71.6": {
+      "p95_XY_error_after_best_common_gain": 0.10868655854763741,
+      "common_gain": 0.7328692309716712
+    },
+    "R delayed 0.6 ms": {
+      "p95_XY_error_after_best_common_gain": 0.29164182226116947,
+      "common_gain": 0.8759649080792011
+    },
+    "Tanh saturation \u00d74": {
+      "p95_XY_error_after_best_common_gain": 0.0648948273372191,
+      "common_gain": 0.3288276365942448
+    },
+    "Mono": {
+      "p95_XY_error_after_best_common_gain": 0.3916116829119321,
+      "common_gain": 1.0
+    }
+  }
+}
