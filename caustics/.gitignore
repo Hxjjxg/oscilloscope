@@ -1,0 +1,9 @@
+.local/
+__pycache__/
+*.exe
+*.o
+*.ppm
+*.raw
+sketches/*.wav
+sketches/*.mp4
+output/*_proxy.mp4
