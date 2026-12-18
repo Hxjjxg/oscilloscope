@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐钟 · Primer 信号研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto 8rem;max-width:1060px;padding:3vw;background:#070d15;color:#e3f3f4;font:16px/1.8 system-ui,"Microsoft Yahei",sans-serif}
+h1,h2{font-weight:530;line-height:1.28}h1{font-size:clamp(32px,5vw,56px);margin:14px 0}h2{font-size:26px}
+small,a,.now{color:#80e2e9}a{text-underline-offset:5px}small{letter-spacing:.12em}
+video{width:100%;border-radius:8px}header{display:grid;grid-template-columns:1fr 1.3fr;gap:5%;align-items:center}
+p{color:#b2c6cd}section{border-top:1px solid #243849;margin-top:58px;padding-top:22px}
+button{color:#cbe9ef;font:inherit;cursor:pointer;font-size:14px;background:#102335;border-radius:6px;border:1px solid #224251;padding:5px 12px;margin:3px}
+button.active,button:hover{background:#87e9ef;color:#07222a}audio{display:block;width:100%;margin:12px 0;height:38px}
+img{width:100%;display:block}figure{margin:20px 0}summary{cursor:pointer;color:#9fdbe6} .row{margin:.45em 0} .row span{display:inline-block;min-width:80px;font-size:14px;color:#aec6d4}
+@media(max-width:730px){header{display:block}video{margin-top:20px}section{margin-top:32px}}
+</style>
+<header><div><small>XY  /  01—06　　信号实验</small><h1>潮汐钟</h1>
+<p>先看 32 秒的原创短片。留意 8 秒处的螺旋、16 秒处接替四个结的钟声，以及 24 秒处它们如何重新聚拢。</p>
+<p>画面取自同一份 96 kHz 双声道母带。左为 X，右为 Y，曝光 40 ms。影片音轨为 AAC，接示波器请用 WAV。</p>
+<a href="Tide Dial.wav">无损母带</a>　<a href="README.md">原曲分析</a>　<a href="PRACTICE.md">实验记录</a><p>请先调低音量。短片含快速亮度变化。</p></div>
+<video controls preload="metadata" poster="cover.png" src="Tide Dial.mp4"></video></header>
+<main></main>
+<script>
+const modules=[
+['parts','作品分轨','两段各取四秒。比较初稿与成片，再听主旋律从位移脉冲换成调频钟声。',4,
+['08–12 秒','16–20 秒'].map(t=>[t,'主体','旋律','鼓组','成片','初稿']),['score','成片时间切片']],
+['solos','《Primer》里的第三组跳变','按原曲位置选择一行。A 先朝右上移动再转向右方，B 向上，D 短促地移向左下。残差是从原波形扣掉模型后留下的声音。分离有误差，所有独听片段都由本地 FLAC 估算。',1.25,
+[['55.50 秒','原段','残差','A','B','A+B'],...['59.30 秒','62.48 秒'].map(t=>[t,'原段','残差','A','B','D','A+B'])],
+['subtraction','图中另取短窗做外推，最后一列故意错开相位'],['allocation','将分身移回原位后，每组到底画了多少'],['timeline','原声道轨迹 · 60 ms']],
+['sweep','一条曲线如何长出四个分身','固定中心曲线，依次加三组脉冲。观察第二个轮廓先向右上出现，再转向右侧。最后两秒在四组主弧外出现斜向碎弧。',1,[['时间',...Array.from({length:8},(_,i)=>i+' 秒')]],['sweep','每秒一次的短曝光']],
+['order','同一批点，四种和声重心','每版两秒。左栏是两个完整周期，中栏只取 10 ms，右栏经过低通。四个版本只有访问顺序不同。',2,[['右轴重心','基频','二倍频','三倍频','五倍频']],['order','四种顺序的曝光与滤波对照']],
+['mix','混音处理的代价','各段两秒，顺序与九宫格一致。先对比两种延迟，再听最后一行。',2,[['第一行','干声','低通 7.9 kHz','高通 20 Hz'],['第二行','高通 100 Hz','延迟 128 ms','延迟 125 ms'],['第三行','软削波','加正弦','加脉冲']],['mix','等均方根电平对照']],
+['v3','移植到 Phase Shift v3','取原作第 5 至 7.5 秒的乐谱和扫描器。末两列用同一位置声部，最后一列把扫描加速一倍。点图可放大。',2.5,[['信号','扫描','加琴','加脉冲','脉冲与节奏','原编制','锁相','锁相加速']],['v3','各时间窗的原始 XY']]
+]
+const media=[document.querySelector('video')];
+for(const [id,title,desc,step,rows,...figs] of modules){
+ const el=document.createElement('section');document.querySelector('main').append(el)
+ el.innerHTML='<small>0'+media.length+' / '+id.toUpperCase()+'</small><h2>'+title+'</h2><p>'+desc+'</p>'
+ const audio=new Audio(id+'.wav');audio.preload='metadata';audio.controls=true;audio.volume=.5
+ media.push(audio);let buttons=[]
+ for(const [label,...names] of rows){
+  const line=document.createElement('div');line.className='row';line.innerHTML='<span>'+label+'</span>';el.append(line)
+  for(const name of names){
+   const b=document.createElement('button'),t=buttons.length*step;b.textContent=name;line.append(b)
+   b.onclick=()=>{audio.currentTime=t;audio.play()};buttons.push(b)
+  }
+ }
+ el.append(audio)
+ audio.ontimeupdate=()=>buttons.forEach((b,i)=>b.classList.toggle('active',i===Math.floor(audio.currentTime/step)))
+ for(const [pic,label] of figs){
+  const d=document.createElement('details');d.open=pic!=='score'&&pic!=='timeline'&&pic!=='subtraction'
+  d.innerHTML='<summary>'+label+'</summary><figure><a target="_blank" href="'+pic+'.png"><img alt="'+label+'" src="'+pic+'.png"></a></figure>';el.append(d)
+ }
+}
+for(const m of media){m.volume=.5;m.onplay=()=>media.forEach(x=>{if(x!==m)x.pause()})}
+</script></html>
